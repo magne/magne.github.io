@@ -6,7 +6,7 @@ import ProviderAnimations from '@components/ProviderAnimations.astro'
 import ProviderTheme from '@components/ProviderTheme.astro'
 import TwSizeIndicator from '@components/TwSizeIndicator.astro'
 
-interface Props {
+type Props = {
     title: string
     description?: string
     image?: string
@@ -29,10 +29,5 @@ const { title, description, image: ogImage, articleDate } = Astro.props
             <Footer />
         </main>
         <TwSizeIndicator />
-        <style>
-        body {
-            margin-left: calc(100vw - 100%); /* prevent layout shift */
-        }
-        </style>
     </body>
 </html>

@@ -3,9 +3,9 @@ import type { CollectionEntry } from 'astro:content'
 import FormattedDate from '@components/FormattedDate.astro'
 import Image from '@components/Image.astro'
 import Tag from '@components/Tag.astro'
-import BaseLayout from './BaseLayout.astro'
+import BaseLayout from '@layouts/BaseLayout.astro'
 
-interface Props {
+type Props = {
     data: CollectionEntry<'posts'>['data']
     readTime: string
 }
@@ -16,7 +16,7 @@ const { title, excerpt, pubDate, heroImage, heroImageAlt, heroImageCredit, tags 
 const articleDate = pubDate.toISOString()
 ---
 
-<BaseLayout {title} description={excerpt} image={heroImage?.src} {articleDate}>
+<BaseLayout {title} description={excerpt} image={heroImage.src} {articleDate}>
     <article class="min-w-full sm:max-w-none md:max-w-none md:py-4">
         <header class="mb-3 flex flex-col items-center justify-center gap-6">
             <div class="flex flex-col gap-2">
@@ -30,73 +30,27 @@ const articleDate = pubDate.toISOString()
             <div class="flex flex-wrap items-center justify-center gap-2 gap-y-4 md:gap-5">{tags.map((tag) => <Tag {tag} />)}</div>
         </header>
 
-        {heroImage && (
-            <Image
-                src={heroImage}
-                width={1000}
-                height={500}
-                quality={100}
-                format="jpg"
-                loading="eager"
-                class="my-8 max-h-[300px] w-full rounded-md object-cover md:max-h-[500px]"
-                alt={heroImageAlt ?? `img of ${title}`}
-                credit={heroImageCredit}
-                heroImage={true}
-            />
-        )}
+        <Image
+            src={heroImage}
+            width={1000}
+            height={500}
+            quality={100}
+            format="jpg"
+            loading="eager"
+            class="my-8 max-h-[300px] w-full rounded-md object-cover md:max-h-[500px]"
+            alt={heroImageAlt}
+            credit={heroImageCredit}
+            heroImage={true}
+        />
 
         <hr />
 
         <div>
             <slot />
-            <style is:global>
-            pre > code {
-                display: grid;
-                background-color: rgba(200, 200, 255, 0.09);
-            }
-            .highlighted {
-                background-color: rgba(200, 200, 255, 0.1);
-                border-left-color: #60a5fa;
-                border-left-width: 3px;
-                border-left-style: solid;
-            }
-            </style>
         </div>
     </article>
 </BaseLayout>
 
 <script>
-let observer: IntersectionObserver | undefined
-
-const fnObserver = () => {
-    observer?.disconnect()
-    function handleIntersection(entries: IntersectionObserverEntry[]) {
-        entries.forEach((entry) => {
-            const index = document.querySelector(`aside a[href="#${entry.target.id}"]`)
-
-            if (entry.isIntersecting) {
-                index?.classList.remove('bg-slate-200', 'dark:bg-slate-800') // remove bg
-                index?.classList.add('bg-indigo-600', 'dark:bg-indigo-700', 'text-white', 'font-bold', 'transition-colors', 'duration-200')
-            } else {
-                index?.classList.add('bg-slate-200', 'dark:bg-slate-800') // add bg
-                index?.classList.remove('bg-indigo-600', 'dark:bg-indigo-700', 'text-white', 'font-bold', 'transition-colors', 'duration-200')
-            }
-        })
-    }
-
-    const headings = document.querySelectorAll('div.prose h1, div.prose h2, div.prose h3, div.prose h4, div.prose h5, div.prose h6')
-
-    const options = {
-        root: null,
-        rootMargin: ' 15% 0px 0% 0px ',
-        threshold: 1
-    }
-
-    const headingObserver = new IntersectionObserver(handleIntersection, options)
-    headings.forEach((heading) => {
-        headingObserver.observe(heading)
-    })
-    observer = headingObserver
-}
-document.addEventListener('astro:page-load', fnObserver)
+import '@scripts/toc-highlight'
 </script>
