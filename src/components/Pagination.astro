@@ -1,35 +1,30 @@
 ---
+import ArrowLeftIcon from '@components/icons/ArrowLeftIcon.astro'
+import ArrowRightIcon from '@components/icons/ArrowRightIcon.astro'
+import { cn } from '@utils'
 import type { Page } from 'astro'
-import ArrowLeft from './icons/ArrowLeft.astro'
-import ArrowRight from './icons/ArrowRight.astro'
 
-interface Props {
+type Props = {
     page: Page
 }
 
 const { page } = Astro.props
+const buttonClass =
+    'flex h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-8 text-base font-medium text-black hover:bg-gray-100 hover:text-gray-700 dark:border-gray-700 dark:bg-transparent dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white md:px-4'
 ---
 
 <div class="flex justify-around gap-5 md:justify-end md:gap-1">
     <!-- Previous button -->
     {page.start > 0 && (
-        <a
-            href={page.url.prev}
-            aria-label="Previous page"
-            class="flex h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-8 text-base font-medium text-black hover:bg-gray-100 hover:text-gray-700 dark:border-gray-700 dark:bg-transparent dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white md:px-4"
-        >
-            <ArrowLeft />
+        <a href={page.url.prev} aria-label="Previous page" class={buttonClass}>
+            <ArrowLeftIcon />
         </a>
     )}
 
     <!-- Next button -->
     {page.currentPage < page.lastPage && (
-        <a
-            href={page.url.next}
-            aria-label="Next page"
-            class="ml-3 flex h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-8 text-base font-medium text-black hover:bg-gray-100 hover:text-gray-700 dark:border-gray-700 dark:bg-transparent dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white md:px-4"
-        >
-            <ArrowRight />
+        <a href={page.url.next} aria-label="Next page" class={cn('ml-3', buttonClass)}>
+            <ArrowRightIcon />
         </a>
     )}
 </div>

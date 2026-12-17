@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import FormattedDate from '@components/FormattedDate.astro'
-import ArrowUp from '@components/icons/ArrowUp.astro'
+import ArrowUpIcon from '@components/icons/ArrowUpIcon.astro'
 import { type Post, postUrl } from '@utils'
 
 type Props = {
@@ -17,7 +17,7 @@ const href = postUrl(post.id)
     <a class="relative overflow-hidden" href={href} aria-label={`Read ${title}`}>
         <Image
             src={heroImage}
-            alt={heroImageAlt ?? `img of ${title}`}
+            alt={heroImageAlt}
             width={600}
             height={200}
             format="webp"
@@ -29,7 +29,7 @@ const href = postUrl(post.id)
             <div class="flex items-center justify-between gap-x-1 px-6 py-4 text-white">
                 <div class="flex flex-col items-center justify-center gap-1">
                     <FormattedDate date={pubDate} />
-                    <span class="text-sm"> {post.readTime}</span>
+                    <span class="text-sm">{post.readTime}</span>
                 </div>
 
                 <span class="pb-4">{category}</span>
@@ -40,7 +40,7 @@ const href = postUrl(post.id)
     <div class="flex flex-col justify-between gap-4 py-6 pl-1 md:gap-0">
         <div class="flex flex-col gap-3">
             <div class="flex flex-col gap-2">
-                <a class="text-2xl font-semibold -tracking-wider" href={href} aria-label={`Read ${title}`}> {title}</a>
+                <a class="text-2xl font-semibold -tracking-wider" href={href}>{title}</a>
             </div>
 
             <p class="mb-5 line-clamp-3 overflow-hidden font-normal text-gray-700 dark:text-white md:pr-[15%]">{excerpt}</p>
@@ -53,7 +53,7 @@ const href = postUrl(post.id)
                 aria-label={`Read ${title}`}
             >
                 Read post
-                <span class="duration-250 mt-px transition-transform ease-in-out group-hover:rotate-45"><ArrowUp width="18" height="18" /></span>
+                <span class="duration-250 mt-px transition-transform ease-in-out group-hover:rotate-45"><ArrowUpIcon width="18" height="18" /></span>
             </a>
         </footer>
     </div>

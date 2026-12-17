@@ -15,17 +15,10 @@ const { posts } = Astro.props
             return (
                 <div class="flex flex-wrap gap-2">
                     <div class="min-h-full">
-                        <Image
-                            src={post.data.heroImage}
-                            width={200}
-                            height={200}
-                            format="webp"
-                            class="h-16 w-16 rounded-full object-cover  "
-                            alt={`img of ${post.data.title}`}
-                        />
+                        <Image src={post.data.heroImage} width={200} height={200} format="webp" class="h-16 w-16 rounded-full object-cover" alt="" />
                     </div>
                     <header class="flex items-center justify-center">
-                        <a class="font-medium  hover:underline" href={postUrl(post.id)}>
+                        <a class="font-medium hover:underline" href={postUrl(post.id)}>
                             {post.data.title}
                         </a>
                     </header>
@@ -33,6 +26,6 @@ const { posts } = Astro.props
             )
         })
     ) : (
-        <span class="text-gray-500">There are no related posts yet. 😢</span>
+        <span class="text-gray-500">There are no related posts yet.</span>
     )}
 </section>

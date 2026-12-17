@@ -11,7 +11,7 @@ const toc = buildToc(Astro.props.headings)
 ---
 
 <nav class="max-w-xs dark:text-black">
-    <h1 class="mb-3 text-2xl font-bold dark:text-white">Index</h1>
+    <h2 class="mb-3 text-2xl font-bold dark:text-white">Index</h2>
     <ul class="flex flex-col gap-1 [text-balance]">
         {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
     </ul>
