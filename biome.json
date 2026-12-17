@@ -1,7 +1,15 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": {
-    "includes": ["**/.*.cjs", "**/*.cjs", "**/*.ts", "**/*.json", "**/src/**", "!**/*.md"]
+    "includes": [
+      "**/.*.cjs",
+      "**/*.cjs",
+      "**/*.ts",
+      "**/*.json",
+      "**/src/**",
+      "!**/*.md",
+      "!**/.claude/settings.local.json"
+    ]
   },
   "vcs": {
     "enabled": true,
