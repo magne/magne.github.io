@@ -9,19 +9,24 @@ const showCopied = (button: Element, check: Element | null) => {
   }, CONFIRMATION_MS)
 }
 
-const bindCopyButtons = () => {
-  for (const block of document.querySelectorAll('pre')) {
-    const button = block.querySelector('.copy-button')
-    if (!button) continue
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(block.textContent?.trim() ?? '')
-        showCopied(button, block.querySelector('.check-span'))
-      } catch (error) {
-        console.error('Copying the code block to the clipboard failed', error)
-      }
-    })
-  }
+const addCopyButton = (block: HTMLPreElement, template: HTMLTemplateElement) => {
+  block.classList.add('relative')
+  block.prepend(template.content.cloneNode(true))
+  const button = block.querySelector('.copy-button')
+  button?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(block.querySelector('code')?.textContent ?? '')
+      showCopied(button, block.querySelector('.check-span'))
+    } catch (error) {
+      console.error('Copying the code block to the clipboard failed', error)
+    }
+  })
 }
 
-document.addEventListener('astro:page-load', bindCopyButtons)
+const addCopyButtons = () => {
+  const template = document.querySelector<HTMLTemplateElement>('#copy-code-template')
+  if (!template) return
+  for (const block of document.querySelectorAll<HTMLPreElement>('.prose pre')) addCopyButton(block, template)
+}
+
+document.addEventListener('astro:page-load', addCopyButtons)
