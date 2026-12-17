@@ -1,16 +1,15 @@
 ---
 import { Image } from 'astro:assets'
-import type { CollectionEntry } from 'astro:content'
-import { cn } from '@utils'
+import { type Post, postUrl } from '@utils'
 
 type Props = {
-    posts: CollectionEntry<'posts'>[]
+    posts: Post[]
 }
 
 const { posts } = Astro.props
 ---
 
-<section class={cn('flex flex-col md:flex-row sm:justify-between gap-8')}>
+<section class="flex flex-col gap-8 sm:justify-between md:flex-row">
     {posts.length > 0 ? (
         posts.map((post) => {
             return (
@@ -26,7 +25,7 @@ const { posts } = Astro.props
                         />
                     </div>
                     <header class="flex items-center justify-center">
-                        <a class="font-medium  hover:underline" href={`/posts/${post.id}`}>
+                        <a class="font-medium  hover:underline" href={postUrl(post.id)}>
                             {post.data.title}
                         </a>
                     </header>

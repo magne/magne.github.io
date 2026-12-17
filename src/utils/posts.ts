@@ -1,44 +1,40 @@
 import { getCollection } from 'astro:content'
-import { repoDates } from './repodates'
+import {
+  newestFirst,
+  type Post,
+  postsInCategory,
+  postsWithTag,
+  uniqueCategories,
+  uniqueTags,
+  withReadTime
+} from '@utils/post-queries'
+import { repoDates } from '@utils/repodates'
 
-export const getCategories = async () => {
-  const posts = await getCollection('posts')
-  const categories = new Set(
-    posts
-      .filter((post) => import.meta.env.DEV || !post.data.draft)
-      .filter((post) => !!post.data.category)
-      .map((post) => post.data.category as Exclude<typeof post.data.category, undefined>)
-  )
-  return Array.from(categories)
+const loadPosts = async (): Promise<Post[]> =>
+  (await getCollection('posts')).map(repoDates).map(withReadTime).sort(newestFirst)
+
+let cachedPosts: Promise<Post[]> | undefined
+
+/**
+ * Loads all posts with git-based dates and read time, newest first.
+ *
+ * Drafts are left out of production builds by the content loader (see `withoutDrafts`).
+ * The result is cached for the build; in dev every call reloads, so edits to posts show up.
+ *
+ * Args:
+ *   max: The most posts to return; all when left out.
+ */
+export const getPosts = async (max?: number): Promise<Post[]> => {
+  if (import.meta.env.DEV) return (await loadPosts()).slice(0, max)
+  if (!cachedPosts) cachedPosts = loadPosts()
+  return (await cachedPosts).slice(0, max)
 }
 
-export const getPosts = async (max?: number) => {
-  const posts = await getCollection('posts')
-  return posts
-    .filter((post) => import.meta.env.DEV || !post.data.draft)
-    .map((post) => repoDates(post))
-    .sort((a, b) => b.data.pubDate?.valueOf() - a.data.pubDate?.valueOf())
-    .slice(0, max)
-}
+export const getTags = async (): Promise<string[]> => uniqueTags(await getPosts())
 
-export const getTags = async () => {
-  const posts = await getCollection('posts')
-  const tags = new Set(
-    posts
-      .filter((post) => import.meta.env.DEV || !post.data.draft)
-      .filter((post) => !!post.data.tags)
-      .flatMap((post) => post.data.tags)
-      .map((tag) => tag.toLowerCase())
-  )
-  return Array.from(tags)
-}
+export const getCategories = async (): Promise<string[]> => uniqueCategories(await getPosts())
 
-export const getPostsByTag = async (tag: string) => {
-  const posts = await getCollection('posts')
-  const lowerCaseTag = tag.toLowerCase()
-  return posts
-    .filter((post) => import.meta.env.DEV || !post.data.draft)
-    .filter((post) => post.data.tags.some((tag) => tag.toLowerCase() === lowerCaseTag))
-    .map((post) => repoDates(post))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-}
+export const getPostsByTag = async (tag: string): Promise<Post[]> => postsWithTag(await getPosts(), tag)
+
+export const getPostsByCategory = async (category: string): Promise<Post[]> =>
+  postsInCategory(await getPosts(), category)

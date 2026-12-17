@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, render } from 'astro:content'
+import { render } from 'astro:content'
 import Disqus from '@components/Disqus.astro'
 import ListRelatedPosts from '@components/ListRelatedPosts.astro'
 import Code from '@components/mdx/Code.astro'
@@ -8,35 +8,25 @@ import Share from '@components/Share.astro'
 import TableOfContents from '@components/TableOfContents.astro'
 import { disqusConfig } from '@data/disqus.config'
 import BlogPost from '@layouts/BlogPost.astro'
-import { getPosts } from '@utils'
+import { siteConfig } from '@site-config'
+import { getPosts, relatedPosts } from '@utils'
 
-const posts = await getPosts()
 export async function getStaticPaths() {
     const posts = await getPosts()
 
     return posts.map((post) => ({
         params: { slug: post.id },
-        props: post
+        props: { post, related: relatedPosts(post, posts, siteConfig.maxRelatedPosts) }
     }))
 }
-type Props = CollectionEntry<'posts'>
 
-const post = Astro.props
-const MAX_POSTS = 3
-const getRelatedPosts = (post: Props) => {
-    const lowercaseTags = post.data.tags.map((tag) => tag.toLowerCase())
-    const relatedPosts = posts.filter((p) => p.id !== post.id && p.data.tags.some((t) => lowercaseTags.includes(t.toLowerCase())))
-    return relatedPosts.slice(0, MAX_POSTS)
-}
-
-const relatedPosts = getRelatedPosts(post)
-
-const { Content, headings, remarkPluginFrontmatter } = await render(post)
+const { post, related } = Astro.props
+const { Content, headings } = await render(post)
 
 const disqusEnabled = disqusConfig.enabled
 ---
 
-<BlogPost data={post.data} readTime={remarkPluginFrontmatter.minutesRead}>
+<BlogPost data={post.data} readTime={post.readTime}>
     <div class="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[20%_auto]">
         <!-- aside -->
         <aside class="hidden flex-col gap-8 md:flex">
@@ -55,7 +45,7 @@ const disqusEnabled = disqusConfig.enabled
             <!-- related posts -->
             <footer>
                 <h2 class="mb-6 text-lg font-bold dark:text-white">Related Posts</h2>
-                <ListRelatedPosts posts={relatedPosts} />
+                <ListRelatedPosts posts={related} />
             </footer>
         </article>
     </div>

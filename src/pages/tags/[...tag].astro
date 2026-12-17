@@ -2,23 +2,23 @@
 import ListPosts from '@components/ListPosts.astro'
 import TitlePage from '@components/TitlePage.astro'
 import BaseLayout from '@layouts/BaseLayout.astro'
-import { getPostsByTag, getTags } from '@utils'
+import { getPostsByTag, getTags, slugify } from '@utils'
 
 export const getStaticPaths = async () => {
     const tags = await getTags()
 
-    return tags.map((tag) => ({
-        params: { tag },
-        props: { tag }
-    }))
+    return Promise.all(
+        tags.map(async (tag) => ({
+            params: { tag: slugify(tag) },
+            props: { tag, posts: await getPostsByTag(tag) }
+        }))
+    )
 }
 
-const { tag } = Astro.props
-
-const posts = await getPostsByTag(tag)
+const { tag, posts } = Astro.props
 ---
 
 <BaseLayout title={tag}>
     <TitlePage title={tag} />
-    <ListPosts posts={posts} />
+    <ListPosts {posts} />
 </BaseLayout>

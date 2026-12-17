@@ -5,36 +5,29 @@ import Pagination from '@components/Pagination.astro'
 import TitlePage from '@components/TitlePage.astro'
 import BaseLayout from '@layouts/BaseLayout.astro'
 import { siteConfig } from '@site-config'
-import { getCategories, getPosts, sluglify, unsluglify } from '@utils'
+import { getCategories, getPostsByCategory, slugify } from '@utils'
 import type { GetStaticPathsOptions } from 'astro'
 
 export const getStaticPaths = async ({ paginate }: GetStaticPathsOptions) => {
     const categories = await getCategories()
-    const posts = await getPosts()
-
-    return categories.flatMap((category) => {
-        const unsluglifyNameCategory = unsluglify(category.toLowerCase())
-        const filteredPosts = posts.filter((post) => post.data.category?.toLowerCase() === unsluglifyNameCategory)
-
-        return paginate(filteredPosts, {
-            params: {
-                category: sluglify(category.toLowerCase())
-            },
-            pageSize: siteConfig.paginationSize
-        })
-    })
+    const pages = await Promise.all(
+        categories.map(async (category) =>
+            paginate(await getPostsByCategory(category), {
+                params: { category: slugify(category) },
+                props: { categoryName: category },
+                pageSize: siteConfig.paginationSize
+            })
+        )
+    )
+    return pages.flat()
 }
 
-const { category } = Astro.params
-const { page } = Astro.props
-
-const unsluglifyNameCategory = unsluglify(category.toLowerCase())
-const posts = page.data
+const { page, categoryName } = Astro.props
 ---
 
-<BaseLayout title={category}>
-    <TitlePage title={unsluglifyNameCategory} />
-    <ListCategories activeCategory={category} />
-    <ListPosts posts={posts} />
+<BaseLayout title={categoryName}>
+    <TitlePage title={categoryName} />
+    <ListCategories activeCategory={categoryName} />
+    <ListPosts posts={page.data} />
     <Pagination page={page} />
 </BaseLayout>
