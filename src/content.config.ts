@@ -1,10 +1,13 @@
 import { defineCollection } from 'astro:content'
 import { CATEGORIES } from '@data/categories'
+import { withoutDrafts } from '@utils/without-drafts'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
+const postsLoader = glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/posts' })
+
 const postsCollection = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/posts' }),
+  loader: import.meta.env.DEV ? postsLoader : withoutDrafts(postsLoader),
   schema: ({ image }) =>
     z.object({
       title: z.string().max(80),
