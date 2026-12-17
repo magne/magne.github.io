@@ -6,7 +6,6 @@ import { defineConfig } from 'astro/config'
 import rehypeMathjax from 'rehype-mathjax'
 import rehypePrettyCode, { type Options } from 'rehype-pretty-code'
 import remarkMath from 'remark-math'
-import { remarkReadingTime } from './src/utils/readtime'
 
 const prettyCodeOptions: Options = {
   theme: 'catppuccin-mocha',
@@ -33,7 +32,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     processor: unified({
-      remarkPlugins: [remarkReadingTime, remarkMath],
+      remarkPlugins: [remarkMath],
       rehypePlugins: [rehypeMathjax, [rehypePrettyCode, prettyCodeOptions]]
     })
   },

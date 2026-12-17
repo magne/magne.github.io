@@ -1,25 +1,20 @@
 ---
 import { Image } from 'astro:assets'
-import type { CollectionEntry } from 'astro:content'
-import FormattedDate from './FormattedDate.astro'
-import ArrowUp from './icons/ArrowUp.astro'
+import FormattedDate from '@components/FormattedDate.astro'
+import ArrowUp from '@components/icons/ArrowUp.astro'
+import { type Post, postUrl } from '@utils'
 
-interface Props {
-    id: string
-    data: Pick<CollectionEntry<'posts'>['data'], 'title' | 'excerpt' | 'pubDate' | 'heroImage' | 'heroImageAlt' | 'category'>
-    readTime: string
-    slug: string
+type Props = {
+    post: Post
 }
 
-const {
-    data: { title, excerpt, pubDate, heroImage, heroImageAlt, category },
-    readTime,
-    slug
-} = Astro.props
+const { post } = Astro.props
+const { title, excerpt, pubDate, heroImage, heroImageAlt, category } = post.data
+const href = postUrl(post.id)
 ---
 
 <article class="group grid min-h-full grid-rows-[300px_auto] md:grid-rows-[300px_220px]">
-    <a class="relative overflow-hidden" href={`/posts/${slug}`} aria-label={`Read ${title}`}>
+    <a class="relative overflow-hidden" href={href} aria-label={`Read ${title}`}>
         <Image
             src={heroImage}
             alt={heroImageAlt ?? `img of ${title}`}
@@ -34,7 +29,7 @@ const {
             <div class="flex items-center justify-between gap-x-1 px-6 py-4 text-white">
                 <div class="flex flex-col items-center justify-center gap-1">
                     <FormattedDate date={pubDate} />
-                    <span class="text-sm"> {readTime}</span>
+                    <span class="text-sm"> {post.readTime}</span>
                 </div>
 
                 <span class="pb-4">{category}</span>
@@ -45,7 +40,7 @@ const {
     <div class="flex flex-col justify-between gap-4 py-6 pl-1 md:gap-0">
         <div class="flex flex-col gap-3">
             <div class="flex flex-col gap-2">
-                <a class="text-2xl font-semibold -tracking-wider" href={`/posts/${slug}`} aria-label={`Read ${title}`}> {title}</a>
+                <a class="text-2xl font-semibold -tracking-wider" href={href} aria-label={`Read ${title}`}> {title}</a>
             </div>
 
             <p class="mb-5 line-clamp-3 overflow-hidden font-normal text-gray-700 dark:text-white md:pr-[15%]">{excerpt}</p>
@@ -54,7 +49,7 @@ const {
         <footer class="flex items-center justify-between">
             <a
                 class="group flex items-center justify-center gap-1 rounded-full font-semibold transition-transform duration-150 ease-in-out hover:translate-x-1 dark:text-white"
-                href={`/posts/${slug}`}
+                href={href}
                 aria-label={`Read ${title}`}
             >
                 Read post

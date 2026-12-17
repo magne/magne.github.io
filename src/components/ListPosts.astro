@@ -1,11 +1,9 @@
 ---
-import type { CollectionEntry } from 'astro:content'
-import { render } from 'astro:content'
-import { cn } from '@utils'
-import PostCard from './PostCard.astro'
+import PostCard from '@components/PostCard.astro'
+import { cn, type Post } from '@utils'
 
-interface Props {
-    posts: CollectionEntry<'posts'>[]
+type Props = {
+    posts: Post[]
     firstBig?: boolean
 }
 
@@ -13,9 +11,5 @@ const { posts, firstBig = false } = Astro.props
 ---
 
 <section class={cn('grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-8 mt-3', firstBig && 'md:[&>*:first-child]:col-span-2')}>
-    {posts.map(async (post) => {
-        const { remarkPluginFrontmatter } = await render(post)
-
-        return <PostCard id={post.id} data={post.data} slug={post.id} readTime={remarkPluginFrontmatter.minutesRead} />
-    })}
+    {posts.map((post) => <PostCard {post} />)}
 </section>

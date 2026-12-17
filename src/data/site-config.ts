@@ -14,6 +14,9 @@ interface SiteConfig {
   // Max number of posts to show on the home page
   maxPosts: number
 
+  // Max number of related posts to show below a post
+  maxRelatedPosts: number
+
   // Number of posts per page
   paginationSize: number
 }
@@ -24,5 +27,6 @@ export const siteConfig: SiteConfig = {
   description: 'My occasional blog and portfolio site.',
   shareMessage: 'Share this post',
   maxPosts: 5,
+  maxRelatedPosts: 3,
   paginationSize: 6
 }

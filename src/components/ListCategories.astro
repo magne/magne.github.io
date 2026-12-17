@@ -1,20 +1,25 @@
 ---
-import { getCategories } from '@utils'
-import Category from './Category.astro'
+import Category from '@components/Category.astro'
+import { categoryUrl, getCategories, slugify } from '@utils'
 
-interface Props {
+type Props = {
     activeCategory?: string
 }
 const { activeCategory } = Astro.props
 
 const categories = await getCategories()
+const isHome = Astro.url.pathname === '/'
 ---
 
 {categories.length > 0 && (
     <div class="relative flex min-w-full flex-wrap gap-5">
-        <Category />
+        <Category name="View All" href="/" isActive={isHome} />
         {categories.map((category) => (
-            <Category name={category} {activeCategory} />
+            <Category
+                name={category}
+                href={categoryUrl(category)}
+                isActive={activeCategory !== undefined && slugify(category) === slugify(activeCategory)}
+            />
         ))}
 
         <div class="absolute bottom-0 -z-40 hidden w-full border-b-2 dark:border-gray-600 sm:block" />

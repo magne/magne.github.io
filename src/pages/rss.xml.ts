@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss'
 import { siteConfig } from '@site-config'
-import { getPosts } from '@utils'
+import { getPosts, postUrl } from '@utils'
 import type { APIContext } from 'astro'
 
 export async function GET(context: APIContext) {
@@ -11,7 +11,7 @@ export async function GET(context: APIContext) {
     site: context.site ?? import.meta.env.SITE,
     items: posts.map((post) => ({
       title: post.data.title,
-      link: `/posts/${post.id}/`,
+      link: postUrl(post.id),
       pubDate: post.data.pubDate,
       description: post.data.excerpt,
       categories: [...(post.data.category ? [post.data.category] : []), ...post.data.tags]
