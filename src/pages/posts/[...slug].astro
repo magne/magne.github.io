@@ -36,7 +36,7 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post)
 const disqusEnabled = disqusConfig.enabled
 ---
 
-<BlogPost data={post.data} readTime={remarkPluginFrontmatter.readTime}>
+<BlogPost data={post.data} readTime={remarkPluginFrontmatter.minutesRead}>
     <div class="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[20%_auto]">
         <!-- aside -->
         <aside class="hidden flex-col gap-8 md:flex">
