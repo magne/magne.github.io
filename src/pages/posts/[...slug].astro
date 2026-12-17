@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content'
+import { type CollectionEntry, render } from 'astro:content'
 import Disqus from '@components/Disqus.astro'
 import ListRelatedPosts from '@components/ListRelatedPosts.astro'
 import Code from '@components/mdx/Code.astro'
@@ -10,7 +10,7 @@ import { disqusConfig } from '@data/disqus.config'
 import BlogPost from '@layouts/BlogPost.astro'
 import { getPosts } from '@utils'
 
-const posts = await getCollection('posts')
+const posts = await getPosts()
 export async function getStaticPaths() {
     const posts = await getPosts()
 
