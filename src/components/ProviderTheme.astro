@@ -1,25 +1,21 @@
 <script is:inline>
 function getTheme() {
-    const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+    const storedTheme = localStorage.getItem('theme')
 
-    return storedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'dark' : 'light')
+    return storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 }
 
-function setTheme(newTheme) {
-    const html = document.documentElement
-    const isDark = newTheme === 'dark'
-
-    html.classList.toggle('dark', isDark)
-    html.classList.toggle('light', !isDark)
-
-    localStorage.setItem('theme', newTheme)
+function applyTheme(theme) {
+    const isDark = theme === 'dark'
+    document.documentElement.classList.toggle('dark', isDark)
+    document.documentElement.classList.toggle('light', !isDark)
 }
 
-// set initial theme
-setTheme(getTheme())
-document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+applyTheme(getTheme())
+document.addEventListener('astro:after-swap', () => applyTheme(getTheme()))
 
 document.addEventListener('theme-change', (e) => {
-    setTheme(e.detail.theme)
+    localStorage.setItem('theme', e.detail.theme)
+    applyTheme(e.detail.theme)
 })
 </script>

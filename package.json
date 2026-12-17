@@ -10,7 +10,8 @@
     "sync": "astro sync",
     "preview": "astro preview",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "test": "vitest run"
   },
   "dependencies": {
     "motion": "^15.0.3"
@@ -25,13 +26,11 @@
     "@pagefind/default-ui": "^1.6.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/luxon": "^3.7.6",
     "@types/node": "^26.6.12",
     "astro": "^7.5.2",
     "astro-font": "^1.2.0",
     "clsx": "^2.1.1",
     "lefthook": "^2.3.3",
-    "luxon": "^3.7.2",
     "mdast-util-to-string": "^4.0.0",
     "pagefind": "^1.6.0",
     "reading-time": "^1.5.0",
@@ -41,6 +40,7 @@
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
