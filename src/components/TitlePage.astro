@@ -3,11 +3,13 @@ import ShapeIcon from '@components/icons/ShapeIcon.astro'
 
 type Props = {
     title: string
+    // Plays the intro animation on the visitor's first page view
+    intro?: boolean
 }
-const { title } = Astro.props
+const { title, intro = false } = Astro.props
 ---
 
-<div class="title flex items-center justify-start gap-2">
+<div class:list={['flex items-center justify-start gap-2', { 'title-intro': intro }]}>
     <ShapeIcon />
     <h1 class="text-5xl font-bold first-letter:uppercase">{title}</h1>
 </div>

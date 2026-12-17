@@ -66,3 +66,38 @@
   /* biome-ignore lint/complexity/noImportantStyles: override MathJax inline-styled svg */
   display: inline !important;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-first-visit] .title-intro {
+    animation:
+      title-rise 2.5s ease-out,
+      title-fade 3s ease-out both;
+  }
+
+  #search dialog[open] {
+    animation: search-open 0.2s ease-out;
+  }
+}
+
+@keyframes title-rise {
+  from {
+    translate: 0 80px;
+  }
+}
+
+@keyframes title-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes search-open {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% -200%, -200% -200%);
+    opacity: 0;
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 1;
+  }
+}
