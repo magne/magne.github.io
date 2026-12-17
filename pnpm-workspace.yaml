@@ -2,7 +2,6 @@ enablePrePostScripts: true
 allowBuilds:
   '@tailwindcss/oxide': true
   esbuild: true
-  lefthook: true
   sharp: true
 overrides:
   # GHSA for quadratic selector parsing; @tailwindcss/typography pins 6.0.10

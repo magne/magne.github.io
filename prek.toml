@@ -1,0 +1,42 @@
+#:schema https://www.schemastore.org/prek.json
+default_install_hook_types = ["pre-commit", "pre-push"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace", args = ["--markdown-linebreak-ext=md,mdx"] },
+    { id = "end-of-file-fixer" },
+    { id = "check-added-large-files" },
+    { id = "check-yaml", exclude = "^pnpm-lock\\.yaml$" },
+]
+
+[[repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "v1.33.1"
+hooks = [{ id = "zizmor" }]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "biome"
+name = "biome check"
+language = "system"
+entry = "pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+types_or = ["javascript", "ts", "json", "astro"]
+
+[[repos.hooks]]
+id = "astro-check"
+name = "astro check"
+language = "system"
+entry = "pnpm astro check"
+pass_filenames = false
+stages = ["pre-push"]
+
+[[repos.hooks]]
+id = "vitest"
+name = "vitest"
+language = "system"
+entry = "pnpm test"
+pass_filenames = false
+stages = ["pre-push"]
