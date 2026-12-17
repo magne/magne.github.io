@@ -1,12 +1,12 @@
 ---
 import { render } from 'astro:content'
+import CopyCodeButton from '@components/CopyCodeButton.astro'
 import Disqus from '@components/Disqus.astro'
 import ListRelatedPosts from '@components/ListRelatedPosts.astro'
-import Code from '@components/mdx/Code.astro'
+import Blockquote from '@components/mdx/Blockquote.astro'
 import SButton from '@components/mdx/SButton.astro'
 import Share from '@components/Share.astro'
 import TableOfContents from '@components/TableOfContents.astro'
-import { disqusConfig } from '@data/disqus.config'
 import BlogPost from '@layouts/BlogPost.astro'
 import { siteConfig } from '@site-config'
 import { getPosts, relatedPosts } from '@utils'
@@ -22,8 +22,6 @@ export async function getStaticPaths() {
 
 const { post, related } = Astro.props
 const { Content, headings } = await render(post)
-
-const disqusEnabled = disqusConfig.enabled
 ---
 
 <BlogPost data={post.data} readTime={post.readTime}>
@@ -39,7 +37,8 @@ const disqusEnabled = disqusConfig.enabled
         <!-- post -->
         <article class="w-full max-w-full">
             <div class="prose prose-lg mb-12 min-w-full dark:prose-invert md:prose-xl">
-                <Content components={{ pre: Code, SButton }} />
+                <Content components={{ Blockquote, SButton }} />
+                <CopyCodeButton />
             </div>
 
             <!-- related posts -->
@@ -50,5 +49,5 @@ const disqusEnabled = disqusConfig.enabled
         </article>
     </div>
 
-    {disqusEnabled && <Disqus />}
+    {siteConfig.disqus.enabled && <Disqus />}
 </BlogPost>

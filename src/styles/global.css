@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -31,22 +32,26 @@
 }
 
 @layer base {
-  /* body {
-		transition: background-color 0.5s ease;
-	} */
+  body {
+    margin-left: calc(100vw - 100%); /* prevent layout shift when the scrollbar appears */
+  }
 
   .prose code {
     @apply text-base;
   }
 
-  /* prose styles here */
-  .prose h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  .prose :is(h1, h2, h3, h4, h5, h6) {
     @apply text-zinc-800! dark:text-zinc-100!;
+  }
+
+  pre > code {
+    display: grid;
+    background-color: rgba(200, 200, 255, 0.09);
+  }
+
+  .highlighted {
+    background-color: rgba(200, 200, 255, 0.1);
+    border-left: 3px solid #60a5fa;
   }
 }
 
@@ -55,10 +60,6 @@
   backdrop-filter: blur(13px) saturate(150%);
   -webkit-backdrop-filter: blur(13px) saturate(150%);
   z-index: -1;
-}
-
-.shadow {
-  box-shadow: -5px 3px 8px 1px rgba(0, 0, 0, 0.12);
 }
 
 .MathJax:not([display]) > svg {

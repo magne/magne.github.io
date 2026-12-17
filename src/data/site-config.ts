@@ -1,4 +1,7 @@
-interface SiteConfig {
+// Categories a post may set in its `category` frontmatter
+export const CATEGORIES = ['Series'] as const
+
+type SiteConfig = {
   // Site author
   author: string
 
@@ -19,6 +22,12 @@ interface SiteConfig {
 
   // Number of posts per page
   paginationSize: number
+
+  // Profile links shown in the header
+  socialLinks: { github: string; twitter: string }
+
+  // Disqus comments below posts; shortname is the Disqus site name
+  disqus: { enabled: boolean; shortname: string }
 }
 
 export const siteConfig: SiteConfig = {
@@ -28,5 +37,10 @@ export const siteConfig: SiteConfig = {
   shareMessage: 'Share this post',
   maxPosts: 5,
   maxRelatedPosts: 3,
-  paginationSize: 6
+  paginationSize: 6,
+  socialLinks: {
+    github: 'https://github.com/magne',
+    twitter: 'https://twitter.com/magne'
+  },
+  disqus: { enabled: false, shortname: '' }
 }

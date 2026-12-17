@@ -1,0 +1,22 @@
+---
+import CheckIcon from '@components/icons/CheckIcon.astro'
+import CopyIcon from '@components/icons/CopyIcon.astro'
+---
+
+<!-- Cloned into every code block of the post by copy-code.ts -->
+<template id="copy-code-template">
+    <button
+        type="button"
+        aria-label="Copy code"
+        class="copy-button absolute right-2 top-2 z-20 rounded-md transition-all ease-in hover:text-indigo-400"
+    >
+        <CopyIcon />
+    </button>
+    <span class="check-span absolute right-2 top-2 z-10 rounded-md text-green-300 opacity-0 transition-all ease-in" aria-hidden="true">
+        <CheckIcon />
+    </span>
+</template>
+
+<script>
+import '@scripts/copy-code'
+</script>

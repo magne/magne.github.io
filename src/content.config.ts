@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content'
-import { CATEGORIES } from '@data/categories'
+import { CATEGORIES } from '@site-config'
 import { withoutDrafts } from '@utils/without-drafts'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
@@ -23,7 +23,7 @@ const postsCollection = defineCollection({
         .transform((val) => new Date(val))
         .optional(),
       heroImage: image(),
-      heroImageAlt: z.string().optional(),
+      heroImageAlt: z.string(),
       heroImageCredit: z.string().optional(),
       category: z.enum(CATEGORIES).optional(),
       tags: z.array(z.string()),

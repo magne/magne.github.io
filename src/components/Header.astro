@@ -1,23 +1,16 @@
 ---
 import HeaderLink from '@components/HeaderLink.astro'
+import GithubIcon from '@components/icons/GithubIcon.astro'
+import MenuIcon from '@components/icons/MenuIcon.astro'
+import TagIcon from '@components/icons/TagIcon.astro'
+import TwitterIcon from '@components/icons/TwitterIcon.astro'
 import Search from '@components/Search.astro'
 import ToggleTheme from '@components/ToggleTheme.astro'
-import GithubIcon from './icons/GithubIcon.astro'
-import MenuIcon from './icons/MenuIcon.astro'
-import TagIcon from './icons/TagIcon.astro'
-import TwitterIcon from './icons/TwitterIcon.astro'
+import { siteConfig } from '@site-config'
 
-const SOCIALNETWORKS = [
-    {
-        name: 'GitHub',
-        url: 'https://github.com/magne',
-        icon: GithubIcon
-    },
-    {
-        name: 'Twitter',
-        url: 'https://twitter.com/magne',
-        icon: TwitterIcon
-    }
+const socialNetworks = [
+    { name: 'GitHub', url: siteConfig.socialLinks.github, icon: GithubIcon },
+    { name: 'Twitter', url: siteConfig.socialLinks.twitter, icon: TwitterIcon }
 ]
 ---
 
@@ -37,7 +30,7 @@ const SOCIALNETWORKS = [
             </div>
 
             <div class="flex items-center justify-center gap-3 md:justify-end">
-                {SOCIALNETWORKS.map((network) => (
+                {socialNetworks.map((network) => (
                     <HeaderLink class="hover:text-opacity-100" href={network.url} target="_blank" aria-label={network.name}>
                         <network.icon />
                     </HeaderLink>
@@ -65,40 +58,5 @@ const SOCIALNETWORKS = [
 </header>
 
 <script>
-const desktop = window.matchMedia('(min-width: 768px)')
-let listeners: AbortController | undefined
-
-function setupMenu() {
-    listeners?.abort()
-    listeners = new AbortController()
-    const { signal } = listeners
-
-    const menu = document.getElementById('astro-header-drawer')
-    const menuButton = document.getElementById('astro-header-drawer-button')
-    if (!menu || !menuButton) return
-    let isOpen = false
-
-    function updateMenuState(open: boolean) {
-        isOpen = open
-        menu?.classList.toggle('translate-x-full', !open)
-        menu?.classList.toggle('translate-x-0', open)
-        if (menu) menu.inert = !open && !desktop.matches
-        menuButton?.setAttribute('aria-expanded', open.toString())
-    }
-
-    updateMenuState(false)
-    menuButton.addEventListener('click', () => updateMenuState(!isOpen), { signal })
-    document.addEventListener(
-        'click',
-        (event) => {
-            const target = event.target as Node
-            if (isOpen && !menu.contains(target) && !menuButton.contains(target)) updateMenuState(false)
-        },
-        { signal }
-    )
-    document.addEventListener('keydown', (event) => event.key === 'Escape' && isOpen && updateMenuState(false), { signal })
-    desktop.addEventListener('change', () => updateMenuState(false), { signal })
-}
-
-document.addEventListener('astro:page-load', setupMenu)
+import '@scripts/menu'
 </script>

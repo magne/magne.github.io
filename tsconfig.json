@@ -10,8 +10,8 @@
     "paths": {
       "@site-config": ["./src/data/site-config.ts"],
       "@components/*": ["./src/components/*"],
-      "@data/*": ["./src/data/*"],
       "@layouts/*": ["./src/layouts/*"],
+      "@scripts/*": ["./src/scripts/*"],
       "@styles/*": ["./src/styles/*"],
       "@utils": ["./src/utils"],
       "@utils/*": ["./src/utils/*"]
