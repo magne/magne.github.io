@@ -3,6 +3,8 @@ import { render } from 'astro:content'
 import CopyCodeButton from '@components/CopyCodeButton.astro'
 import Disqus from '@components/Disqus.astro'
 import ListRelatedPosts from '@components/ListRelatedPosts.astro'
+import Blockquote from '@components/mdx/Blockquote.astro'
+import SButton from '@components/mdx/SButton.astro'
 import Share from '@components/Share.astro'
 import TableOfContents from '@components/TableOfContents.astro'
 import BlogPost from '@layouts/BlogPost.astro'
@@ -35,7 +37,7 @@ const { Content, headings } = await render(post)
         <!-- post -->
         <article class="w-full max-w-full">
             <div class="prose prose-lg mb-12 min-w-full dark:prose-invert md:prose-xl">
-                <Content />
+                <Content components={{ Blockquote, SButton }} />
                 <CopyCodeButton />
             </div>
 

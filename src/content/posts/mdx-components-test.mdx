@@ -1,0 +1,29 @@
+---
+title: MDX components test
+excerpt: Dev-only post that renders every MDX component and a code block.
+heroImage: ./images/fireworks-display.jpg
+heroImageAlt: Fireworks display
+tags: [test]
+draft: true
+---
+
+This post exists to check the MDX components in dev. It is a draft, so production builds leave it out.
+
+## Blockquote
+
+<Blockquote>
+  Components registered in `src/pages/posts/[...slug].astro` can be used in MDX posts without an import.
+</Blockquote>
+
+## SButton
+
+<SButton>Click me</SButton>
+
+<SButton aria-label="Button with extra attributes" data-test="extra">Extra attributes pass through</SButton>
+
+## Code block
+
+```ts
+const greeting = 'hello from MDX'
+console.log(greeting)
+```
