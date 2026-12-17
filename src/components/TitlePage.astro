@@ -1,14 +1,13 @@
 ---
-import Shape from './icons/Shape.astro'
-import Title from './Title.astro'
+import ShapeIcon from '@components/icons/ShapeIcon.astro'
 
-interface Props {
+type Props = {
     title: string
 }
 const { title } = Astro.props
 ---
 
 <div class="title flex items-center justify-start gap-2">
-    <Shape />
-    <Title>{title}</Title>
+    <ShapeIcon />
+    <h1 class="text-5xl font-bold first-letter:uppercase">{title}</h1>
 </div>
