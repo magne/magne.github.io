@@ -1,18 +1,12 @@
 ---
 import { cn } from '@utils'
+import type { TocEntry } from '@utils/toc'
+
+type Props = {
+    heading: TocEntry
+}
 
 const { heading } = Astro.props
-
-type Heading = {
-    depth: number
-    text: string
-    slug: string
-    subheadings: Heading[]
-}
-
-export interface Props {
-    heading: Heading
-}
 ---
 
 <li class="flex flex-col">
