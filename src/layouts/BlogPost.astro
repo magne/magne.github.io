@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import FormattedDate from '@components/FormattedDate.astro'
 import Image from '@components/Image.astro'
@@ -14,9 +15,10 @@ const { data, readTime } = Astro.props
 const { title, excerpt, pubDate, heroImage, heroImageAlt, heroImageCredit, tags } = data
 
 const articleDate = pubDate.toISOString()
+const socialImage = await getImage({ src: heroImage, width: 1200, height: 630, format: 'jpg', quality: 80 })
 ---
 
-<BaseLayout {title} description={excerpt} image={heroImage.src} {articleDate}>
+<BaseLayout {title} description={excerpt} image={socialImage.src} {articleDate}>
     <article class="min-w-full sm:max-w-none md:max-w-none md:py-4">
         <header class="mb-3 flex flex-col items-center justify-center gap-6">
             <div class="flex flex-col gap-2">
@@ -32,11 +34,14 @@ const articleDate = pubDate.toISOString()
 
         <Image
             src={heroImage}
-            width={1000}
-            height={500}
-            quality={100}
-            format="jpg"
+            width={2304}
+            height={1152}
+            widths={[640, 1152, 2304]}
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            quality={75}
+            format="webp"
             loading="eager"
+            fetchpriority="high"
             class="my-8 max-h-[300px] w-full rounded-md object-cover md:max-h-[500px]"
             alt={heroImageAlt}
             credit={heroImageCredit}
