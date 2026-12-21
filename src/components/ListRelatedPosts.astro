@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import DraftBadge from '@components/DraftBadge.astro'
 import { type Post, postUrl } from '@utils'
 
 type Props = {
@@ -17,10 +18,11 @@ const { posts } = Astro.props
                     <div class="min-h-full">
                         <Image src={post.data.heroImage} width={200} height={200} format="webp" class="h-16 w-16 rounded-full object-cover" alt="" />
                     </div>
-                    <header class="flex items-center justify-center">
+                    <header class="flex items-center justify-center gap-2">
                         <a class="font-medium hover:underline" href={postUrl(post.id)}>
                             {post.data.title}
                         </a>
+                        <DraftBadge draft={post.data.draft} />
                     </header>
                 </div>
             )

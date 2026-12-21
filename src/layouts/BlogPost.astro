@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import DraftBadge from '@components/DraftBadge.astro'
 import FormattedDate from '@components/FormattedDate.astro'
 import Image from '@components/Image.astro'
 import Tag from '@components/Tag.astro'
@@ -12,7 +13,7 @@ type Props = {
 }
 
 const { data, readTime } = Astro.props
-const { title, excerpt, pubDate, heroImage, heroImageAlt, heroImageCredit, tags } = data
+const { title, excerpt, pubDate, heroImage, heroImageAlt, heroImageCredit, tags, draft } = data
 
 const articleDate = pubDate.toISOString()
 const socialImage = await getImage({ src: heroImage, width: 1200, height: 630, format: 'jpg', quality: 80 })
@@ -20,8 +21,14 @@ const socialImage = await getImage({ src: heroImage, width: 1200, height: 630, f
 
 <BaseLayout {title} description={excerpt} image={socialImage.src} {articleDate}>
     <article class="min-w-full sm:max-w-none md:max-w-none md:py-4">
+        {draft && (
+            <p class="mb-6 rounded-md border border-amber-400 bg-amber-50 px-4 py-2 text-center text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+                <strong>Draft:</strong> not published. Visible only in dev.
+            </p>
+        )}
         <header class="mb-3 flex flex-col items-center justify-center gap-6">
-            <div class="flex flex-col gap-2">
+            <div class="flex flex-col items-center gap-2">
+                <DraftBadge {draft} />
                 <div class="flex items-center justify-center gap-x-1">
                     <p class="text-center text-sm text-opacity-50">Published <FormattedDate date={pubDate} /></p>
                     <p class="text-center text-sm font-bold text-opacity-50">- {readTime}</p>

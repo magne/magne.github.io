@@ -31,7 +31,7 @@ Node 26 and pnpm 12 (pinned in `package.json`). CI (`.github/workflows/ci.yml`) 
 
 ## How things work
 
-- **Drafts**: `draft: true` posts are dropped by the content loader (`withoutDrafts`) in production builds, which also keeps their images out of `dist`. In dev they show everywhere. Do not add draft filters elsewhere.
+- **Drafts**: `draft: true` posts are dropped by the content loader (`withoutDrafts`) in production builds, which also keeps their images out of `dist`. In dev they show everywhere, marked by `DraftBadge` (cards, related posts, post header) and a note bar on the post page. Do not add draft filters elsewhere.
 - **Dates**: `pubDate`/`updatedDate` default to the git history of the post file (`repoDates`). Builds and tests need full history (`fetch-depth: 0`); a git failure throws.
 - **Read time** comes from the post body in `withReadTime`, not a remark plugin.
 - **URLs**: build links with `postUrl`, `tagUrl`, `categoryUrl` (trailing slash). Tags and categories are matched by slug.
