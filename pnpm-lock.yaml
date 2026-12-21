@@ -222,9 +222,6 @@ importers:
       astro:
         specifier: ^7.5.2
         version: 7.5.2(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
-      astro-font:
-        specifier: ^1.2.0
-        version: 1.2.0
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1349,9 +1346,6 @@ packages:
   astring@1.9.0:
     resolution: {integrity: sha512-LElXdjswlqjWrPpJFg1Fx4wpkOCxj1TDHlSV4PlaRxHGWko024xICaa97ZkMfs6DRKlCguiAI+rbXv5GWwXIkg==}
     hasBin: true
-
-  astro-font@1.2.0:
-    resolution: {integrity: sha512-Jcgag+vUQQIlw/RBMrQ+lsDc+m0Weyjke3+ilK9lWIJVkTn24jUKBS0FE7Zi+ojDMVSyasJ8HEmHzKizJL3SkA==}
 
   astro@7.5.2:
     resolution: {integrity: sha512-LqQvANKB4lwqc3mJc45R5flT/8P0djALYpJoZTnmb+8SNDgJHkvhB4NeMSjESDy3Pnk4T0LcshjbFYHcnst62g==}
@@ -3754,8 +3748,6 @@ snapshots:
   assertion-error@2.0.1: {}
 
   astring@1.9.0: {}
-
-  astro-font@1.2.0: {}
 
   astro@7.5.2(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:

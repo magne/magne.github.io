@@ -6,8 +6,8 @@
 @theme {
   --color-white: #f8f9fa;
 
-  --font-body:
-    Manrope, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  --font-sans:
+    var(--font-manrope), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
     "Noto Color Emoji";
 
   --grid-template-columns-list: repeat(auto-fill, minmax(400px, max-content));

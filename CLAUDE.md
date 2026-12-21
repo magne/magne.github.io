@@ -27,6 +27,7 @@ Node 26 and pnpm 12 (pinned in `package.json`). CI (`.github/workflows/ci.yml`) 
 - `src/scripts/` — client scripts, imported from a component's `<script>`.
 - `src/data/site-config.ts` — all site settings (`@site-config`), including categories, social links and Disqus.
 - `src/styles/global.css` — Tailwind, the typography plugin, global styles and keyframes.
+- `src/assets/fonts/` — Manrope, registered with Astro's Fonts API in `astro.config.ts` and set as Tailwind's `--font-sans`.
 
 ## How things work
 
