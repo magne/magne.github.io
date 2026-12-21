@@ -1,9 +1,8 @@
 ---
+import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
-import { join } from 'node:path'
 import { siteConfig } from '@site-config'
 import '@styles/global.css'
-import { AstroFont } from 'astro-font'
 
 type Props = {
     title: string
@@ -19,16 +18,6 @@ const socialImageURL = new URL(ogImage ?? '/open-graph.png', Astro.url).href
 const titleSeparator = '•'
 
 const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`
-
-// Weights used by Tailwind classes (300-700) and the typography plugin (up to 800)
-const fontFiles = [
-    ['300', 'Light'],
-    ['400', 'Regular'],
-    ['500', 'Medium'],
-    ['600', 'SemiBold'],
-    ['700', 'Bold'],
-    ['800', 'ExtraBold']
-] as const
 ---
 
 <!-- Global Metadata -->
@@ -74,19 +63,4 @@ const fontFiles = [
 <!-- ViewTransitions -->
 <ClientRouter />
 
-<AstroFont
-    config={[
-        {
-            preload: false,
-            display: 'swap',
-            name: 'Manrope',
-            fallback: 'sans-serif',
-            src: fontFiles.map(([weight, file]) => ({
-                weight,
-                style: 'normal',
-                preload: weight === '700',
-                path: join(process.cwd(), 'public', 'fonts', `Manrope-${file}.woff2`)
-            }))
-        }
-    ]}
-/>
+<Font cssVariable="--font-manrope" preload={[{ weight: 400 }, { weight: 700 }]} />

@@ -26,10 +26,10 @@ entry = "pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknow
 types_or = ["javascript", "ts", "json", "astro"]
 
 [[repos.hooks]]
-id = "astro-check"
-name = "astro check"
+id = "typecheck"
+name = "typecheck"
 language = "system"
-entry = "pnpm astro check"
+entry = "pnpm typecheck"
 pass_filenames = false
 stages = ["pre-push"]
 

@@ -11,10 +11,11 @@ Goals: content first, minimal JavaScript, fast pages, accessible markup. Not goa
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Dev server. Shows draft posts; search is disabled. |
-| `pnpm build` | `astro check` + build + Pagefind index (`postbuild`). Use `pnpm preview` to test search. |
+| `pnpm build` | `pnpm typecheck` + build + Pagefind index (`postbuild`). Use `pnpm preview` to test search. |
+| `pnpm typecheck` | `astro sync` + `tsc` (TypeScript 7) with the Astro content mapper, which checks `.astro` files. |
 | `pnpm test` | Vitest unit tests (`src/**/*.test.ts`). |
 | `pnpm lint` / `pnpm format` | Biome check / fix. |
-| `prek install` | Once per clone: pre-commit (file checks, zizmor, biome) and pre-push (`astro check`, tests). |
+| `prek install` | Once per clone: pre-commit (file checks, zizmor, biome) and pre-push (typecheck, tests). |
 
 Node 26 and pnpm 12 (pinned in `package.json`). CI (`.github/workflows/ci.yml`) runs lint, tests, build, a draft-leak check and an offline link check on every PR; `main` also deploys.
 
@@ -27,6 +28,7 @@ Node 26 and pnpm 12 (pinned in `package.json`). CI (`.github/workflows/ci.yml`) 
 - `src/scripts/` — client scripts, imported from a component's `<script>`.
 - `src/data/site-config.ts` — all site settings (`@site-config`), including categories, social links and Disqus.
 - `src/styles/global.css` — Tailwind, the typography plugin, global styles and keyframes.
+- `src/assets/fonts/` — Manrope, registered with Astro's Fonts API in `astro.config.ts` and set as Tailwind's `--font-sans`.
 
 ## How things work
 
@@ -44,5 +46,6 @@ Node 26 and pnpm 12 (pinned in `package.json`). CI (`.github/workflows/ci.yml`) 
 ## Gotchas
 
 - pnpm 12 writes `pnpm-lock.yaml` as several YAML documents; it is excluded from prek's `check-yaml`.
-- `typescript` major updates are ignored by Dependabot: `astro check` needs the TS 6 language service API.
+- Type checking uses `tsc` with `@astrojs/ts-content-mapper` (registered in `tsconfig.json` `contentMappers`), not `astro check`, which does not support TypeScript 7. `--runExternalCode` is required. `tsc` also checks `.astro` files inside `node_modules`, so a component library with type errors breaks the check.
+- The Astro VS Code extension does not use the content mapper yet (withastro/astro#17852), so editor diagnostics in `.astro` files may differ from `pnpm typecheck`.
 - Search only works on a production build (`pnpm build && pnpm preview`).

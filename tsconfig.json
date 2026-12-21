@@ -17,5 +17,6 @@
       "@utils/*": ["./src/utils/*"]
     }
   },
+  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }],
   "exclude": ["node_modules", ".vscode", "dist"]
 }
